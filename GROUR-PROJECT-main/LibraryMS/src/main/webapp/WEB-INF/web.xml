@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+         https://jakarta.ee/xml/ns/jakartaee/web-app_5_0.xsd"
+         version="5.0">
+
+    <display-name>Library Management System</display-name>
+
+    <!-- ===== Welcome File ===== -->
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+
+    <!-- ===== Servlet Mappings ===== -->
+
+    <!-- Auth -->
+    <servlet>
+        <servlet-name>LoginServlet</servlet-name>
+        <servlet-class>com.library.controller.LoginServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LoginServlet</servlet-name>
+        <url-pattern>/login</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>LogoutServlet</servlet-name>
+        <servlet-class>com.library.controller.LogoutServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LogoutServlet</servlet-name>
+        <url-pattern>/logout</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>RegisterServlet</servlet-name>
+        <servlet-class>com.library.controller.RegisterServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>RegisterServlet</servlet-name>
+        <url-pattern>/register</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>FaceAuthServlet</servlet-name>
+        <servlet-class>com.library.controller.FaceAuthServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>FaceAuthServlet</servlet-name>
+        <url-pattern>/face-auth</url-pattern>
+    </servlet-mapping>
+
+    <!-- Student -->
+    <servlet>
+        <servlet-name>StudentDashboardServlet</servlet-name>
+        <servlet-class>com.library.controller.student.StudentDashboardServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>StudentDashboardServlet</servlet-name>
+        <url-pattern>/student/dashboard</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>MessageAdminServlet</servlet-name>
+        <servlet-class>com.library.controller.student.MessageAdminServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>MessageAdminServlet</servlet-name>
+        <url-pattern>/student/message-admin</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>BookSearchServlet</servlet-name>
+        <servlet-class>com.library.controller.student.BookSearchServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>BookSearchServlet</servlet-name>
+        <url-pattern>/student/books</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>BookRequestServlet</servlet-name>
+        <servlet-class>com.library.controller.student.BookRequestServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>BookRequestServlet</servlet-name>
+        <url-pattern>/student/request</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>StudentIssuedBooksServlet</servlet-name>
+        <servlet-class>com.library.controller.student.StudentIssuedBooksServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>StudentIssuedBooksServlet</servlet-name>
+        <url-pattern>/student/issued</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>StudentNotificationsServlet</servlet-name>
+        <servlet-class>com.library.controller.student.StudentNotificationsServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>StudentNotificationsServlet</servlet-name>
+        <url-pattern>/student/notifications</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>BookDetailServlet</servlet-name>
+        <servlet-class>com.library.controller.student.BookDetailServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>BookDetailServlet</servlet-name>
+        <url-pattern>/student/book-detail</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>StudentProfileServlet</servlet-name>
+        <servlet-class>com.library.controller.student.StudentProfileServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>StudentProfileServlet</servlet-name>
+        <url-pattern>/student/profile</url-pattern>
+    </servlet-mapping>
+
+    <!-- Admin -->
+    <servlet>
+        <servlet-name>AdminDashboardServlet</servlet-name>
+        <servlet-class>com.library.controller.admin.AdminDashboardServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AdminDashboardServlet</servlet-name>
+        <url-pattern>/admin/dashboard</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>ManageBooksServlet</servlet-name>
+        <servlet-class>com.library.controller.admin.ManageBooksServlet</servlet-class>
+        <multipart-config>
+            <max-file-size>10485760</max-file-size>          <!-- 10 MB -->
+            <max-request-size>20971520</max-request-size>    <!-- 20 MB -->
+            <file-size-threshold>0</file-size-threshold>
+        </multipart-config>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ManageBooksServlet</servlet-name>
+        <url-pattern>/admin/books</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>ManageStudentsServlet</servlet-name>
+        <servlet-class>com.library.controller.admin.ManageStudentsServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ManageStudentsServlet</servlet-name>
+        <url-pattern>/admin/students</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>ManageRequestsServlet</servlet-name>
+        <servlet-class>com.library.controller.admin.ManageRequestsServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ManageRequestsServlet</servlet-name>
+        <url-pattern>/admin/requests</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>IssueReturnServlet</servlet-name>
+        <servlet-class>com.library.controller.admin.IssueReturnServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>IssueReturnServlet</servlet-name>
+        <url-pattern>/admin/issue-return</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>ReportsServlet</servlet-name>
+        <servlet-class>com.library.controller.admin.ReportsServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ReportsServlet</servlet-name>
+        <url-pattern>/admin/reports</url-pattern>
+    </servlet-mapping>
+
+    <!-- Super Admin -->
+    <servlet>
+        <servlet-name>SuperAdminDashboardServlet</servlet-name>
+        <servlet-class>com.library.controller.superadmin.SuperAdminDashboardServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>SuperAdminDashboardServlet</servlet-name>
+        <url-pattern>/superadmin/dashboard</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>ManageAdminsServlet</servlet-name>
+        <servlet-class>com.library.controller.superadmin.ManageAdminsServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ManageAdminsServlet</servlet-name>
+        <url-pattern>/superadmin/admins</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>SystemLogsServlet</servlet-name>
+        <servlet-class>com.library.controller.superadmin.SystemLogsServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>SystemLogsServlet</servlet-name>
+        <url-pattern>/superadmin/logs</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>AdminNotificationsServlet</servlet-name>
+        <servlet-class>com.library.controller.admin.AdminNotificationsServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AdminNotificationsServlet</servlet-name>
+        <url-pattern>/admin/messages</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>AdminNotificationsServlet</servlet-name>
+        <url-pattern>/superadmin/messages</url-pattern>
+    </servlet-mapping>
+
+    <!-- API endpoints (JSON) -->
+    <servlet>
+        <servlet-name>ApiRecommendServlet</servlet-name>
+        <servlet-class>com.library.controller.api.RecommendServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ApiRecommendServlet</servlet-name>
+        <url-pattern>/api/recommend</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>ApiNotifyServlet</servlet-name>
+        <servlet-class>com.library.controller.api.NotifyServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ApiNotifyServlet</servlet-name>
+        <url-pattern>/api/notifications</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>ApiAutoFillServlet</servlet-name>
+        <servlet-class>com.library.controller.api.AutoFillServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ApiAutoFillServlet</servlet-name>
+        <url-pattern>/api/autofill</url-pattern>
+    </servlet-mapping>
+
+    <!-- ===== Filters ===== -->
+    <filter>
+        <filter-name>AuthenticationFilter</filter-name>
+        <filter-class>com.library.filters.AuthenticationFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>AuthenticationFilter</filter-name>
+        <url-pattern>/student/*</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>AuthenticationFilter</filter-name>
+        <url-pattern>/admin/*</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>AuthenticationFilter</filter-name>
+        <url-pattern>/superadmin/*</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>AuthenticationFilter</filter-name>
+        <url-pattern>/api/*</url-pattern>
+    </filter-mapping>
+
+    <filter>
+        <filter-name>RoleFilter</filter-name>
+        <filter-class>com.library.filters.RoleFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>RoleFilter</filter-name>
+        <url-pattern>/admin/*</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>RoleFilter</filter-name>
+        <url-pattern>/superadmin/*</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>RoleFilter</filter-name>
+        <url-pattern>/student/*</url-pattern>
+    </filter-mapping>
+
+    <!-- ===== Session Timeout: 30 minutes & Secure Cookies ===== -->
+    <session-config>
+        <session-timeout>30</session-timeout>
+        <cookie-config>
+            <http-only>true</http-only>
+            <!-- In actual production on HTTPS, set <secure>true</secure> -->
+            <secure>false</secure> <!-- Currently false so localhost testing works -->
+        </cookie-config>
+    </session-config>
+
+    <!-- ===== Error Pages ===== -->
+    <error-page>
+        <error-code>403</error-code>
+        <location>/WEB-INF/views/shared/error403.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>404</error-code>
+        <location>/WEB-INF/views/shared/error404.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>500</error-code>
+        <location>/WEB-INF/views/shared/error500.jsp</location>
+    </error-page>
+
+</web-app>

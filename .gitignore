@@ -1,0 +1,12 @@
+target/
+*.class
+*.log
+*.zip
+.vscode/
+.idea/
+*.war
+*.jar
+*.rar
+bin/
+out/
+apache-maven-*/
